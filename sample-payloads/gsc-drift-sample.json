@@ -1,0 +1,34 @@
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "detect_index_drops",
+    "arguments": {
+      "pages": [
+        {
+          "url": "https://example.com/pricing",
+          "previous_clicks": 1420,
+          "current_clicks": 890,
+          "previous_impressions": 28400,
+          "current_impressions": 19100
+        },
+        {
+          "url": "https://example.com/templates",
+          "previous_clicks": 960,
+          "current_clicks": 1015,
+          "previous_impressions": 19200,
+          "current_impressions": 20500
+        },
+        {
+          "url": "https://example.com/integrations",
+          "previous_clicks": 780,
+          "current_clicks": 410,
+          "previous_impressions": 16800,
+          "current_impressions": 9400
+        }
+      ],
+      "drop_threshold_pct": 20
+    }
+  }
+}

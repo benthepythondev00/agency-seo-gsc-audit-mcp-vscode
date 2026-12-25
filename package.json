@@ -1,0 +1,77 @@
+{
+  "name": "agency-seo-gsc-audit-mcp",
+  "displayName": "Agency SEO & Search Console Drift Audit MCP",
+  "description": "Zero-config MCP server for VS Code and GitHub Copilot: detect Google Search Console index drops, audit canonical tags, and generate client SEO KPI digests locally.",
+  "version": "0.1.0",
+  "publisher": "getfeedrail",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "homepage": "https://getfeedrail.com/store/packs/agency-seo-gsc-audit-mcp-pack",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/benthepythondev00/agency-seo-gsc-audit-mcp-vscode.git"
+  },
+  "bugs": {
+    "url": "https://github.com/benthepythondev00/agency-seo-gsc-audit-mcp-vscode/issues"
+  },
+  "qna": "https://github.com/benthepythondev00/agency-seo-gsc-audit-mcp-vscode/issues",
+  "engines": {
+    "vscode": "^1.99.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "copilot",
+    "seo",
+    "google-search-console",
+    "gsc",
+    "canonical",
+    "index-drops",
+    "agency",
+    "audit"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onCommand:agencySeoGscAuditMcp.runSampleAudit",
+    "onCommand:agencySeoGscAuditMcp.openStarterPack"
+  ],
+  "contributes": {
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "getfeedrail.agencySeoGscAuditMcp",
+        "label": "Agency SEO & Search Console Drift Audit MCP"
+      }
+    ],
+    "commands": [
+      {
+        "command": "agencySeoGscAuditMcp.runSampleAudit",
+        "title": "Agency SEO GSC MCP: Run Sample Drift Audit"
+      },
+      {
+        "command": "agencySeoGscAuditMcp.openStarterPack",
+        "title": "Agency SEO GSC MCP: Open Full Starter Pack & Notion Blueprint"
+      }
+    ],
+    "configuration": {
+      "title": "Agency SEO & Search Console Drift Audit MCP",
+      "properties": {
+        "agencySeoGscAuditMcp.defaultDropThresholdPct": {
+          "type": "number",
+          "default": 20,
+          "minimum": 0,
+          "maximum": 100,
+          "description": "Default click drop percentage threshold (20 = 20% decline) passed to detect_index_drops."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/run-tests.js",
+    "self-test": "node server/mcp-server.js --self-test",
+    "package": "npx --yes @vscode/vsce package --no-dependencies"
+  }
+}
